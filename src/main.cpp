@@ -1,18 +1,43 @@
 #include <Arduino.h>
+#include <ESP8266WiFi.h>
 
-// put function declarations here:
-int myFunction(int, int);
+const char* ssid = "Rocket_LAV";
+const char* password =  "Rocket_LAV";
+byte tries = 10;
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+  // Serial port
+  Serial.begin(9600);
+  while (!Serial) {
+    ;
+  }
+
+  // PIN_SET
+  pinMode(LED_BUILTIN, OUTPUT);
+
+  // WIFI
+  WiFi.begin(ssid, password);
+  while (--tries && WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("Non Connecting to WiFi");
+  } else {
+    Serial.println("");
+    Serial.println("WiFi connected (IP address: " + WiFi.localIP().toString() + ")");
+  }
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(1000);
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(1000);
+
+  Serial.println("KIaka");
 }
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+void yield() {
+
 }
